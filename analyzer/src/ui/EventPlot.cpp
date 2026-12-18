@@ -45,7 +45,8 @@ void EventPlot::draw(std::span<const ipc::CallEvent> events) {
 
   ImPlot::PushStyleVar(ImPlotStyleVar_PlotPadding, ImVec2(4, 4));
   if (ImPlot::BeginPlot("##events", size, plot_flags)) {
-    ImPlot::SetupAxes(nullptr, nullptr, 0, ImPlotAxisFlags_AutoFit);
+    ImPlot::SetupAxes(nullptr, nullptr, 0,
+                      ImPlotAxisFlags_AutoFit | ImPlotAxisFlags_RangeFit);
     ImPlot::SetupAxisLimits(ImAxis_X1, -static_cast<double>(window_seconds), 0,
                             ImPlotCond_Always);
     ImPlot::PlotShaded("events", offsets.data(), counts.data(),

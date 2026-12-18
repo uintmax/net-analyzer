@@ -33,3 +33,7 @@ void EventSender::run(std::stop_token st) {
   if (pipe != INVALID_HANDLE_VALUE)
     CloseHandle(pipe);
 }
+
+void EventSender::post(const ipc::CallEvent &event) {
+  queue.try_push(event);
+}

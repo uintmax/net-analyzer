@@ -6,6 +6,7 @@ add_library(interceptor_core STATIC
         src/Hooks.cpp
         src/Hooks.h
         src/EventQueue.h
+        src/EventQueue.cpp
         src/EventSender.cpp
         src/EventSender.h
 )

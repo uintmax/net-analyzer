@@ -1,5 +1,6 @@
 #ifndef NET_ANALYZER_EVENTSENDER_H
 #define NET_ANALYZER_EVENTSENDER_H
+
 #include <stop_token>
 #include <thread>
 #include "EventQueue.h"
@@ -16,7 +17,7 @@ public:
 
   EventSender &operator=(const EventSender &) = delete;
 
-  void post(const ipc::CallEvent &event) { queue.try_push(event); }
+  void post(const ipc::CallEvent &event);
 
 private:
   void run(std::stop_token st);
@@ -24,6 +25,5 @@ private:
   EventQueue queue{4096};
   std::jthread thread;
 };
-
 
 #endif //NET_ANALYZER_EVENTSENDER_H

@@ -9,6 +9,7 @@ void Ui::draw(std::span<const ipc::CallEvent> events) {
                ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove |
                ImGuiWindowFlags_NoSavedSettings);
 
+  event_plot.draw(events);
   event_table.draw(events);
   status_bar.draw(events);
 

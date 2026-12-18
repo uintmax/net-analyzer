@@ -6,6 +6,7 @@
 
 #include "EventTable.h"
 #include "StatusBar.h"
+#include "EventPlot.h"
 
 class Ui {
 public:
@@ -13,6 +14,7 @@ public:
 private:
   EventTable event_table;
   StatusBar status_bar;
+  EventPlot event_plot;
 
 };
 

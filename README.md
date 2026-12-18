@@ -13,8 +13,8 @@ Network traffic analysis tool for Windows
 
 ### Analyzer
 
-- Displays socket API calls in table
-- TODO: ImPlot for live graphs, Lua scripting, maybe Binja plugin to aid static analysis with collected data
+- Displays socket API calls in a table and a live plot
+- TODO: Lua scripting and maybe a Binja plugin to aid static analysis with collected data
 
 ## Build
 
@@ -31,4 +31,5 @@ configuration. `VCPKG_ROOT` must point to your vcpkg installation.
 
 - minhook
 - imgui
+- implot
 - gtest

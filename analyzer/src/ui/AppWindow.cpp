@@ -1,9 +1,8 @@
 #include "AppWindow.h"
-
 #include <imgui.h>
 #include <imgui_impl_dx11.h>
 #include <imgui_impl_win32.h>
-
+#include <implot.h>
 #include <stdexcept>
 
 // Forward declare message handler from imgui_impl_win32.cpp
@@ -37,6 +36,7 @@ AppWindow::AppWindow(const wchar_t *title, int width, int height) {
 
   IMGUI_CHECKVERSION();
   ImGui::CreateContext();
+  ImPlot::CreateContext();
   ImGuiIO &io = ImGui::GetIO();
   io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 
@@ -206,6 +206,7 @@ void AppWindow::apply_pending_resize() {
 AppWindow::~AppWindow() {
   ImGui_ImplDX11_Shutdown();
   ImGui_ImplWin32_Shutdown();
+  ImPlot::DestroyContext();
   ImGui::DestroyContext();
 
   if (hwnd)

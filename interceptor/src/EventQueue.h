@@ -8,37 +8,17 @@
 #include <stop_token>
 #include <utility>
 #include <vector>
-
 #include "IpcProtocol.h"
 
 class EventQueue {
 public:
-  explicit EventQueue(std::size_t capacity) : max_events(capacity) {}
+  explicit EventQueue(std::size_t capacity);
 
-  bool try_push(const ipc::CallEvent &event) {
-    {
-      std::lock_guard lock(m);
-      if (events.size() >= max_events) {
-        ++dropped_events;
-        return false;
-      }
-      events.push_back(event);
-    }
-    cv.notify_one();
-    return true;
-  }
+  bool try_push(const ipc::CallEvent &event);
 
-  void pop_all(std::vector<ipc::CallEvent> &out, std::stop_token st) {
-    out.clear();
-    std::unique_lock lock(m);
-    cv.wait(lock, st, [&] { return !events.empty(); });
-    std::swap(out, events);
-  }
+  void pop_all(std::vector<ipc::CallEvent> &out, std::stop_token st);
 
-  std::uint64_t dropped() const {
-    std::lock_guard lock(m);
-    return dropped_events;
-  }
+  std::uint64_t dropped() const;
 
 private:
   mutable std::mutex m;
@@ -47,4 +27,5 @@ private:
   std::size_t max_events;
   std::uint64_t dropped_events = 0;
 };
+
 #endif //NET_ANALYZER_EVENTQUEUE_H
